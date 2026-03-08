@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>U.S. 50 States Quiz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── HOME VIEW ────────────────────────────────────────────── -->
+  <section id="home-view" class="view active">
+    <div class="home-card">
+      <h1>🗺 U.S. States Quiz</h1>
+      <p class="subtitle">Test your knowledge of all 50 U.S. states</p>
+
+      <div class="mode-buttons">
+        <button class="mode-btn" id="btn-pin">
+          📍 Pin Mode
+          <span class="mode-desc">Click the correct state on a blank map</span>
+        </button>
+        <button class="mode-btn" id="btn-mc">
+          🔤 Multiple Choice
+          <span class="mode-desc">Name the highlighted state from 4 options</span>
+        </button>
+      </div>
+
+      <div class="high-scores" id="home-high-scores">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GAME VIEW ─────────────────────────────────────────────── -->
+  <section id="game-view" class="view">
+
+    <!-- HUD -->
+    <div class="hud">
+      <div class="hud-item">
+        <span class="hud-label">Mode</span>
+        <span class="hud-value" id="hud-mode">–</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Progress</span>
+        <span class="hud-value" id="hud-progress">0 / 50</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="hud-score">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Time</span>
+        <span class="hud-value" id="hud-timer">0:00</span>
+      </div>
+      <div class="hud-spacer"></div>
+      <button id="quit-btn">Quit</button>
+    </div>
+
+    <!-- Prompt (Pin Mode) -->
+    <div id="prompt-area">
+      <div id="prompt-label">Click the state on the map</div>
+      <div id="prompt-state">–</div>
+    </div>
+
+    <!-- Feedback banner -->
+    <div id="feedback-banner"></div>
+
+    <!-- Map -->
+    <div id="map-container"></div>
+
+    <!-- Multiple Choice buttons -->
+    <div id="choices-area">
+      <button class="choice-btn" id="choice-0"></button>
+      <button class="choice-btn" id="choice-1"></button>
+      <button class="choice-btn" id="choice-2"></button>
+      <button class="choice-btn" id="choice-3"></button>
+    </div>
+
+  </section>
+
+  <!-- ── RESULTS VIEW ──────────────────────────────────────────── -->
+  <section id="results-view" class="view">
+    <div class="results-card">
+      <h2 id="results-heading">Quiz Complete!</h2>
+      <div class="result-mode" id="results-mode-label">–</div>
+
+      <div class="score-big" id="results-pct">–</div>
+      <div class="score-detail" id="results-detail">–</div>
+
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-label">Correct</span>
+          <span class="stat-val" id="results-correct">–</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Wrong</span>
+          <span class="stat-val" id="results-wrong">–</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Time</span>
+          <span class="stat-val" id="results-time">–</span>
+        </div>
+      </div>
+
+      <div class="new-high" id="new-high-badge">🏆 New High Score!</div>
+
+      <div class="results-actions">
+        <button class="btn-primary" id="btn-play-again">Play Again</button>
+        <button class="btn-secondary" id="btn-home">Change Mode</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+  <script src="states-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

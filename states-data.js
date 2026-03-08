@@ -1,0 +1,61 @@
+// All 50 US states with name, abbreviation, FIPS code, and region
+const STATES = [
+  { name: "Alabama",        abbr: "AL", fips: "01", region: "South" },
+  { name: "Alaska",         abbr: "AK", fips: "02", region: "West" },
+  { name: "Arizona",        abbr: "AZ", fips: "04", region: "West" },
+  { name: "Arkansas",       abbr: "AR", fips: "05", region: "South" },
+  { name: "California",     abbr: "CA", fips: "06", region: "West" },
+  { name: "Colorado",       abbr: "CO", fips: "08", region: "West" },
+  { name: "Connecticut",    abbr: "CT", fips: "09", region: "Northeast" },
+  { name: "Delaware",       abbr: "DE", fips: "10", region: "Northeast" },
+  { name: "Florida",        abbr: "FL", fips: "12", region: "South" },
+  { name: "Georgia",        abbr: "GA", fips: "13", region: "South" },
+  { name: "Hawaii",         abbr: "HI", fips: "15", region: "West" },
+  { name: "Idaho",          abbr: "ID", fips: "16", region: "West" },
+  { name: "Illinois",       abbr: "IL", fips: "17", region: "Midwest" },
+  { name: "Indiana",        abbr: "IN", fips: "18", region: "Midwest" },
+  { name: "Iowa",           abbr: "IA", fips: "19", region: "Midwest" },
+  { name: "Kansas",         abbr: "KS", fips: "20", region: "Midwest" },
+  { name: "Kentucky",       abbr: "KY", fips: "21", region: "South" },
+  { name: "Louisiana",      abbr: "LA", fips: "22", region: "South" },
+  { name: "Maine",          abbr: "ME", fips: "23", region: "Northeast" },
+  { name: "Maryland",       abbr: "MD", fips: "24", region: "Northeast" },
+  { name: "Massachusetts",  abbr: "MA", fips: "25", region: "Northeast" },
+  { name: "Michigan",       abbr: "MI", fips: "26", region: "Midwest" },
+  { name: "Minnesota",      abbr: "MN", fips: "27", region: "Midwest" },
+  { name: "Mississippi",    abbr: "MS", fips: "28", region: "South" },
+  { name: "Missouri",       abbr: "MO", fips: "29", region: "Midwest" },
+  { name: "Montana",        abbr: "MT", fips: "30", region: "West" },
+  { name: "Nebraska",       abbr: "NE", fips: "31", region: "Midwest" },
+  { name: "Nevada",         abbr: "NV", fips: "32", region: "West" },
+  { name: "New Hampshire",  abbr: "NH", fips: "33", region: "Northeast" },
+  { name: "New Jersey",     abbr: "NJ", fips: "34", region: "Northeast" },
+  { name: "New Mexico",     abbr: "NM", fips: "35", region: "West" },
+  { name: "New York",       abbr: "NY", fips: "36", region: "Northeast" },
+  { name: "North Carolina", abbr: "NC", fips: "37", region: "South" },
+  { name: "North Dakota",   abbr: "ND", fips: "38", region: "Midwest" },
+  { name: "Ohio",           abbr: "OH", fips: "39", region: "Midwest" },
+  { name: "Oklahoma",       abbr: "OK", fips: "40", region: "South" },
+  { name: "Oregon",         abbr: "OR", fips: "41", region: "West" },
+  { name: "Pennsylvania",   abbr: "PA", fips: "42", region: "Northeast" },
+  { name: "Rhode Island",   abbr: "RI", fips: "44", region: "Northeast" },
+  { name: "South Carolina", abbr: "SC", fips: "45", region: "South" },
+  { name: "South Dakota",   abbr: "SD", fips: "46", region: "Midwest" },
+  { name: "Tennessee",      abbr: "TN", fips: "47", region: "South" },
+  { name: "Texas",          abbr: "TX", fips: "48", region: "South" },
+  { name: "Utah",           abbr: "UT", fips: "49", region: "West" },
+  { name: "Vermont",        abbr: "VT", fips: "50", region: "Northeast" },
+  { name: "Virginia",       abbr: "VA", fips: "51", region: "South" },
+  { name: "Washington",     abbr: "WA", fips: "53", region: "West" },
+  { name: "West Virginia",  abbr: "WV", fips: "54", region: "South" },
+  { name: "Wisconsin",      abbr: "WI", fips: "55", region: "Midwest" },
+  { name: "Wyoming",        abbr: "WY", fips: "56", region: "West" },
+];
+
+// Quick lookup maps
+const STATE_BY_FIPS = {};
+const STATE_BY_ABBR = {};
+STATES.forEach(s => {
+  STATE_BY_FIPS[s.fips] = s;
+  STATE_BY_ABBR[s.abbr] = s;
+});
